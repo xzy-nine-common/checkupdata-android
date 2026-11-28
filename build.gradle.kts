@@ -9,13 +9,6 @@ plugins {
 kotlin {
     android {
         namespace = "github.xzynine.checkupdata"
-        compileSdk {
-            version =
-                release(libs.versions.compileSdk.get().toInt()) {
-                    minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
-                }
-        }
-
         minSdk =
             libs.versions.minSdk
                 .get()
