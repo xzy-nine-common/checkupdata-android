@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
@@ -14,10 +12,6 @@ kotlin {
                 .get()
                 .toInt()
 
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
-        }
-
         optimization {
             consumerKeepRules.file("consumer-rules.pro")
         }
@@ -27,12 +21,7 @@ kotlin {
         }
     }
 
-    jvm {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
-        }
-    }
-
+    jvm()
     sourceSets {
         commonMain.dependencies {
             // 公开签名（ReleaseInfo.toJson/fromJson 等）引用 kotlinx.serialization.json 类型
