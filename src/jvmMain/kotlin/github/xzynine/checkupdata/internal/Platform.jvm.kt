@@ -64,7 +64,7 @@ internal actual fun writeTextFile(
 internal actual fun deleteFileIfExists(path: String): Boolean =
     try {
         val file = File(path)
-        if (file.exists()) file.delete() else true
+        !file.exists() || file.delete()
     } catch (e: Exception) {
         false
     }
