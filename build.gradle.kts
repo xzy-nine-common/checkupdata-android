@@ -23,6 +23,13 @@ kotlin {
 
     jvm()
     sourceSets {
+        // Android 与 JVM 都是 JVM 平台，平台实现完全一致，集中在中间源集共享。
+        val jvmAndroidMain by creating {
+            dependsOn(commonMain.get())
+        }
+        androidMain.get().dependsOn(jvmAndroidMain)
+        jvmMain.get().dependsOn(jvmAndroidMain)
+
         commonMain.dependencies {
             // 公开签名（ReleaseInfo.toJson/fromJson 等）引用 kotlinx.serialization.json 类型
             api(libs.kotlinx.serialization.json)

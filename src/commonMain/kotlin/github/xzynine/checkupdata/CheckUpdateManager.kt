@@ -97,12 +97,7 @@ class CheckUpdateManager internal constructor(
                     log("错误: 未找到任何版本")
                     UpdateResult.Error("No releases found", errorLog = getAndClearLog())
                 } else {
-                    val filteredReleases =
-                        when (rule) {
-                            VersionRule.STABLE -> releases.filter { !it.isPrerelease && !it.isDraft }
-                            VersionRule.LATEST -> releases.filter { !it.isDraft }
-                            VersionRule.PRERELEASE -> releases.filter { it.isPrerelease && !it.isDraft }
-                        }
+                    val filteredReleases = VersionComparator.filterReleasesByRule(releases, rule)
                     log("过滤后剩余 " + filteredReleases.size + " 个版本")
 
                     UpdateCache.saveCache(cacheRootDir, owner, repo, filteredReleases)

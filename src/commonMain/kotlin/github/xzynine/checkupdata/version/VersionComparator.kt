@@ -59,7 +59,7 @@ object VersionComparator {
         return filteredReleases.maxWithOrNull(compareByReleaseVersion())
     }
 
-    private fun filterReleasesByRule(
+    internal fun filterReleasesByRule(
         releases: List<ReleaseInfo>,
         rule: VersionRule,
     ): List<ReleaseInfo> =
