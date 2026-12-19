@@ -2,6 +2,7 @@ package github.xzynine.checkupdata.internal
 
 import kotlinx.coroutines.CoroutineDispatcher
 
+// Android 与 JVM 都是 JVM 平台，actual 声明放在两者共享的中间源集。
 internal actual val ioDispatcher: CoroutineDispatcher = jvmIoDispatcher
 
 internal actual fun nowMillis(): Long = jvmNowMillis()
