@@ -2,8 +2,8 @@ package github.xzynine.checkupdata.internal
 
 import android.app.DownloadManager
 import android.content.Context
-import android.net.Uri
 import android.os.Environment
+import androidx.core.net.toUri
 
 internal class AndroidDownloadStarter(
     private val context: Context,
@@ -18,7 +18,7 @@ internal class AndroidDownloadStarter(
         fileSize: Long,
     ): Long {
         val request =
-            DownloadManager.Request(Uri.parse(url)).apply {
+            DownloadManager.Request(url.toUri()).apply {
                 setTitle(fileName)
                 setDescription(url)
                 setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
