@@ -41,7 +41,7 @@ class GitHubApiClient(
     private fun buildHeaders(): Map<String, String> {
         val headers = mutableMapOf("Accept" to "application/vnd.github.v3+json")
         val token = config.githubToken
-        if (token != null && token.isNotEmpty()) {
+        if (!token.isNullOrEmpty()) {
             headers["Authorization"] = "token " + token
         }
         return headers

@@ -22,19 +22,6 @@ object VersionComparator {
         targetVersion: String,
     ): Boolean = compare(currentVersion, targetVersion) < 0
 
-    fun isPreRelease(version: String): Boolean =
-        try {
-            val semver = parseVersion(version)
-            semver.preRelease != null
-        } catch (e: Exception) {
-            version.contains("-") ||
-                version.contains("alpha", ignoreCase = true) ||
-                version.contains("beta", ignoreCase = true) ||
-                version.contains("rc", ignoreCase = true) ||
-                version.contains("preview", ignoreCase = true) ||
-                version.contains("snapshot", ignoreCase = true)
-        }
-
     fun findLatestRelease(
         releases: List<ReleaseInfo>,
         currentVersion: String,
@@ -45,11 +32,6 @@ object VersionComparator {
             .filter { isNewer(currentVersion, it.version) }
             .maxWithOrNull(compareByReleaseVersion())
     }
-
-    fun getRemoteVersion(
-        releases: List<ReleaseInfo>,
-        rule: VersionRule,
-    ): String? = getLatestReleaseInfo(releases, rule)?.version
 
     fun getLatestReleaseInfo(
         releases: List<ReleaseInfo>,

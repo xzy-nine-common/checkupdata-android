@@ -17,14 +17,11 @@ internal val readJson: Json =
         isLenient = true
     }
 
-@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 internal fun prettyJson(): Json =
     Json {
         prettyPrint = true
         prettyPrintIndent = "  "
     }
-
-internal fun JsonObject.requireArray(key: String): JsonArray = this[key] as? JsonArray ?: throw JsonParseException("Missing array: " + key)
 
 internal fun JsonObject.requireString(key: String): String = this[key]?.let { readString(it) } ?: throw JsonParseException("Missing key: " + key)
 

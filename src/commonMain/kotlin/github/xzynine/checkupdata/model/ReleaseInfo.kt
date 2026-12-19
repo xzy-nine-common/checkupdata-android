@@ -76,11 +76,8 @@ data class ReleaseInfo(
         fun fromJson(json: JsonObject): ReleaseInfo {
             val assetsArray: JsonArray? = json.optionalArrayOrNull("assets")
             val assets: List<ReleaseAsset> =
-                if (assetsArray == null) {
-                    emptyList()
-                } else {
-                    assetsArray.indices.map { index -> ReleaseAsset.fromJson(assetsArray[index] as JsonObject) }
-                }
+                assetsArray?.let { array -> array.indices.map { index -> ReleaseAsset.fromJson(array[index] as JsonObject) } }
+                    ?: emptyList()
             return ReleaseInfo(
                 id = json.requireLong("id"),
                 version = json.requireString("version"),

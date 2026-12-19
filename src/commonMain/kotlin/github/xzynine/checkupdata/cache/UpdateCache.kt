@@ -15,7 +15,6 @@ import github.xzynine.checkupdata.model.ReleaseInfo
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
@@ -70,13 +69,11 @@ object UpdateCache {
                 }
                 val releasesArray: JsonArray? = json["releases"] as? JsonArray
                 val releases: List<ReleaseInfo> =
-                    if (releasesArray == null) {
-                        emptyList()
-                    } else {
-                        releasesArray.indices.map { index ->
-                            ReleaseInfo.fromJson(releasesArray[index] as JsonObject)
+                    releasesArray?.let { array ->
+                        array.indices.map { index ->
+                            ReleaseInfo.fromJson(array[index] as JsonObject)
                         }
-                    }
+                    } ?: emptyList()
                 CachedData(
                     owner = owner,
                     repo = repo,
