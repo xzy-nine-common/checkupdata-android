@@ -34,7 +34,11 @@ class CheckUpdateManagerTest {
         tempDir.deleteOnExit()
         return CheckUpdateManager(
             cacheRootDir = tempDir.absolutePath,
-            downloader = github.xzynine.checkupdata.download.SystemDownloader { _, _, _, _ -> 0L },
+            downloader =
+                github.xzynine.checkupdata.download.SystemDownloader(
+                    github.xzynine.checkupdata.internal.DownloadStarter { _, _, _, _, _ -> github.xzynine.checkupdata.internal.StartedDownload(0L) },
+                    github.xzynine.checkupdata.internal.DownloadProbe { _, _, _, _ -> github.xzynine.checkupdata.internal.ProbeResponse(200, 1) },
+                ),
             transport = transport,
         )
     }

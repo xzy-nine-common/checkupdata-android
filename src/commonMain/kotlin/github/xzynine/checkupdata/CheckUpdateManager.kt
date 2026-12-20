@@ -201,6 +201,22 @@ class CheckUpdateManager internal constructor(
         assetSpec: AssetSpec? = null,
     ): SystemDownloader.DownloadResult = downloader.downloadRelease(releaseInfo, proxyUrl, assetFilter, assetSpec)
 
+    /**
+     * 按下载源配置下载发行包：先并行探测候选源，再优先从可用镜像下载并回落到可用直连。
+     *
+     * @param sourceConfig 下载源配置
+     * @param assetFilter 旧版自定义筛选；仅在未提供 [assetSpec] 时生效
+     * @param assetSpec 平台资产规格；传入时按规格选择资产且不回退到任意资产
+     * @param onProgress 下载进度回调
+     */
+    suspend fun downloadRelease(
+        releaseInfo: ReleaseInfo,
+        sourceConfig: github.xzynine.checkupdata.download.DownloadSourceConfig,
+        assetFilter: ((ReleaseInfo.ReleaseAsset) -> Boolean)? = null,
+        assetSpec: AssetSpec? = null,
+        onProgress: (Long, Long?) -> Unit = { _, _ -> },
+    ): SystemDownloader.DownloadResult = downloader.downloadRelease(releaseInfo, sourceConfig, assetFilter, assetSpec, onProgress)
+
     /** 检查路径不缓存结果；保留空实现仅用于兼容。 */
     fun clearCache() {
         // 无结果缓存可清理

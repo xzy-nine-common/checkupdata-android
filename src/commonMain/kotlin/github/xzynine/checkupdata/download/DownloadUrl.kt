@@ -31,8 +31,8 @@ object DownloadUrl {
         if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
             return "代理地址必须以 http:// 或 https:// 开头"
         }
-        val rest = trimmed.substringAfter("://")
-        if (rest.isEmpty() || rest.startsWith("/")) {
+        val rest = trimmed.substringAfter("://").substringBefore("/")
+        if (rest.isEmpty() || rest.contains(" ") || rest.contains("\t") || rest.contains("\n")) {
             return "代理地址缺少主机名"
         }
         return null

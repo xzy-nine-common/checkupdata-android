@@ -28,3 +28,7 @@ internal actual fun joinPath(
 private val sharedTransport: HttpTransport by lazy { OkHttpTransport() }
 
 internal actual fun okHttpTransport(): HttpTransport = sharedTransport
+
+private val sharedProbe: DownloadProbe by lazy { OkHttpDownloadProbe() }
+
+internal actual fun okHttpProbe(): DownloadProbe = sharedProbe
