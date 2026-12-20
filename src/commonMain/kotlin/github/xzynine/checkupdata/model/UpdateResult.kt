@@ -5,7 +5,7 @@ sealed class UpdateResult {
         val releaseInfo: ReleaseInfo,
         val currentVersion: String,
         val allReleases: List<ReleaseInfo>,
-        val errorLog: String?,
+        val errorLog: String? = null,
     ) : UpdateResult()
 
     data class NoUpdate(
@@ -13,12 +13,13 @@ sealed class UpdateResult {
         val remoteVersion: String,
         val releaseInfo: ReleaseInfo?,
         val allReleases: List<ReleaseInfo>,
-        val errorLog: String?,
+        val errorLog: String? = null,
     ) : UpdateResult()
 
     data class Error(
         val message: String,
         val exception: Throwable? = null,
-        val errorLog: String?,
+        val errorLog: String? = null,
+        val error: UpdateError? = null,
     ) : UpdateResult()
 }

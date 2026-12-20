@@ -3,6 +3,7 @@ package github.xzynine.checkupdata
 import android.content.Context
 import github.xzynine.checkupdata.download.SystemDownloader
 import github.xzynine.checkupdata.internal.AndroidDownloadStarter
+import github.xzynine.checkupdata.internal.okHttpTransport
 
 /**
  * 以 Android Context 构造 [CheckUpdateManager]，缓存目录取应用私有缓存目录。
@@ -11,6 +12,7 @@ fun CheckUpdateManager(context: Context): CheckUpdateManager =
     CheckUpdateManager(
         cacheRootDir = context.cacheDir.absolutePath,
         downloader = SystemDownloader(AndroidDownloadStarter(context.applicationContext)),
+        transport = okHttpTransport(),
     )
 
 /**

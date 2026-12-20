@@ -8,13 +8,6 @@ internal expect fun nowMillis(): Long
 
 internal expect fun formatDateTime(epochMillis: Long): String
 
-internal expect suspend fun httpGetText(
-    url: String,
-    headers: Map<String, String>,
-    connectTimeoutMs: Long,
-    readTimeoutMs: Long,
-): String?
-
 internal expect fun readTextFile(path: String): String?
 
 internal expect fun writeTextFile(
@@ -31,10 +24,20 @@ internal expect fun joinPath(
     child: String,
 ): String
 
+/** 平台提供的 HTTP 传输实现。 */
+internal expect fun okHttpTransport(): HttpTransport
+
+/**
+ * 启动平台下载。
+ *
+ * @param digest 可选 GitHub 资产摘要（形如 `sha256:<hex>`）；平台支持时在完成后校验
+ * @return 平台下载标识；JVM 在 IO 调度器写入文件并校验后固定返回 0
+ */
 fun interface DownloadStarter {
-    fun start(
+    suspend fun start(
         fileName: String,
         url: String,
         fileSize: Long,
+        digest: String?,
     ): Long
 }

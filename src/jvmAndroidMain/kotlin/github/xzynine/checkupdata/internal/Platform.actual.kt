@@ -9,13 +9,6 @@ internal actual fun nowMillis(): Long = jvmNowMillis()
 
 internal actual fun formatDateTime(epochMillis: Long): String = jvmFormatDateTime(epochMillis)
 
-internal actual suspend fun httpGetText(
-    url: String,
-    headers: Map<String, String>,
-    connectTimeoutMs: Long,
-    readTimeoutMs: Long,
-): String? = jvmHttpGetText(url, headers, connectTimeoutMs, readTimeoutMs)
-
 internal actual fun readTextFile(path: String): String? = jvmReadTextFile(path)
 
 internal actual fun writeTextFile(
@@ -31,3 +24,7 @@ internal actual fun joinPath(
     parent: String,
     child: String,
 ): String = jvmJoinPath(parent, child)
+
+private val sharedTransport: HttpTransport by lazy { OkHttpTransport() }
+
+internal actual fun okHttpTransport(): HttpTransport = sharedTransport

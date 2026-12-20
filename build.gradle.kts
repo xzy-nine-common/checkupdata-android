@@ -53,6 +53,7 @@ kotlin {
         jvmTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.core)
+            implementation("com.squareup.okhttp3:mockwebserver3:5.4.0")
         }
     }
 }

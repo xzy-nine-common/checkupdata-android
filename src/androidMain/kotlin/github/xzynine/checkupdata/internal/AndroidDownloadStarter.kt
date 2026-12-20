@@ -12,10 +12,11 @@ internal class AndroidDownloadStarter(
         context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
     }
 
-    override fun start(
+    override suspend fun start(
         fileName: String,
         url: String,
         fileSize: Long,
+        digest: String?,
     ): Long {
         val request =
             DownloadManager.Request(url.toUri()).apply {

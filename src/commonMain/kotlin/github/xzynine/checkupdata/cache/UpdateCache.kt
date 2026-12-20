@@ -1,110 +1,36 @@
 package github.xzynine.checkupdata.cache
 
-import github.xzynine.checkupdata.internal.deleteFileIfExists
-import github.xzynine.checkupdata.internal.formatDateTime
-import github.xzynine.checkupdata.internal.ioDispatcher
-import github.xzynine.checkupdata.internal.joinPath
-import github.xzynine.checkupdata.internal.nowMillis
-import github.xzynine.checkupdata.internal.optionalLongOrNull
-import github.xzynine.checkupdata.internal.optionalStringOrNull
-import github.xzynine.checkupdata.internal.parseJsonObject
-import github.xzynine.checkupdata.internal.readTextFile
-import github.xzynine.checkupdata.internal.prettyJson
-import github.xzynine.checkupdata.internal.writeTextFile
-import github.xzynine.checkupdata.model.ReleaseInfo
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
-
+/**
+ * 检查结果缓存已停用：手动检查每次直接请求 GitHub，避免过期缓存延迟新版本可见。
+ *
+ * 保留类型与空实现仅用于兼容既有调用方，不再读写任何文件。
+ */
+@Deprecated("检查路径不再缓存结果；保留空实现仅用于兼容", ReplaceWith(""))
 object UpdateCache {
-    private const val CACHE_DIR = "checkupdata_cache"
-    private const val CACHE_FILE = "releases_cache.json"
-    private const val CACHE_DURATION = 60L * 60L * 1000L
-
     suspend fun saveCache(
         cacheRootDir: String,
         owner: String,
         repo: String,
-        releases: List<ReleaseInfo>,
+        releases: List<github.xzynine.checkupdata.model.ReleaseInfo>,
         errorLog: String? = null,
-    ): Unit =
-        withContext(ioDispatcher) {
-            try {
-                val json: JsonObject =
-                    buildJsonObject {
-                        put("owner", owner)
-                        put("repo", repo)
-                        put("cachedAt", nowMillis())
-                        putJsonArray("releases") {
-                            releases.forEach { release -> add(release.toJson()) }
-                        }
-                        if (errorLog != null) {
-                            put("errorLog", errorLog)
-                        }
-                    }
-                writeTextFile(cacheFilePath(cacheRootDir), prettyJson().encodeToString(JsonObject.serializer(), json))
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
+    ) = Unit
 
     suspend fun loadCache(
         cacheRootDir: String,
         owner: String,
         repo: String,
-    ): CachedData? =
-        withContext(ioDispatcher) {
-            try {
-                val content = readTextFile(cacheFilePath(cacheRootDir)) ?: return@withContext null
-                val json = parseJsonObject(content)
-                if (json.optionalStringOrNull("owner") != owner || json.optionalStringOrNull("repo") != repo) {
-                    return@withContext null
-                }
-                val cachedAt = json.optionalLongOrNull("cachedAt") ?: return@withContext null
-                if (nowMillis() - cachedAt > CACHE_DURATION) {
-                    return@withContext null
-                }
-                val releasesArray: JsonArray? = json["releases"] as? JsonArray
-                val releases: List<ReleaseInfo> =
-                    releasesArray?.let { array ->
-                        array.indices.map { index ->
-                            ReleaseInfo.fromJson(array[index] as JsonObject)
-                        }
-                    } ?: emptyList()
-                CachedData(
-                    owner = owner,
-                    repo = repo,
-                    cachedAt = cachedAt,
-                    releases = releases,
-                    errorLog = json.optionalStringOrNull("errorLog"),
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
-                null
-            }
-        }
+    ): CachedData? = null
 
-    fun clearCache(cacheRootDir: String) {
-        try {
-            deleteFileIfExists(cacheFilePath(cacheRootDir))
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun cacheFilePath(cacheRootDir: String): String = joinPath(joinPath(cacheRootDir, CACHE_DIR), CACHE_FILE)
+    fun clearCache(cacheRootDir: String) = Unit
 
     data class CachedData(
         val owner: String,
         val repo: String,
         val cachedAt: Long,
-        val releases: List<ReleaseInfo>,
+        val releases: List<github.xzynine.checkupdata.model.ReleaseInfo>,
         val errorLog: String?,
     ) {
         val cachedAtFormatted: String
-            get() = formatDateTime(cachedAt)
+            get() = ""
     }
 }

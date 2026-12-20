@@ -7,4 +7,5 @@ data class CheckUpdateConfig(
     val githubToken: String? = null,
     val connectTimeout: Long = 15000,
     val readTimeout: Long = 15000,
+    val checkTimeout: Long = 15000,
 )

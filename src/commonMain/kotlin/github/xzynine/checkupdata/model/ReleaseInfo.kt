@@ -3,6 +3,7 @@ package github.xzynine.checkupdata.model
 import github.xzynine.checkupdata.internal.optionalArrayOrNull
 import github.xzynine.checkupdata.internal.optionalBoolean
 import github.xzynine.checkupdata.internal.optionalString
+import github.xzynine.checkupdata.internal.optionalStringOrNull
 import github.xzynine.checkupdata.internal.requireLong
 import github.xzynine.checkupdata.internal.requireString
 import kotlinx.serialization.json.JsonArray
@@ -30,6 +31,9 @@ data class ReleaseInfo(
         val size: Long,
         val downloadUrl: String,
         val browserDownloadUrl: String,
+        val state: String = "uploaded",
+        val digest: String? = null,
+        val createdAt: String? = null,
     ) {
         fun toJson(): JsonObject =
             buildJsonObject {
@@ -39,6 +43,13 @@ data class ReleaseInfo(
                 put("size", size)
                 put("downloadUrl", downloadUrl)
                 put("browserDownloadUrl", browserDownloadUrl)
+                put("state", state)
+                if (digest != null) {
+                    put("digest", digest)
+                }
+                if (createdAt != null) {
+                    put("createdAt", createdAt)
+                }
             }
 
         companion object {
@@ -50,6 +61,9 @@ data class ReleaseInfo(
                     size = json.requireLong("size"),
                     downloadUrl = json.requireString("downloadUrl"),
                     browserDownloadUrl = json.requireString("browserDownloadUrl"),
+                    state = json.optionalString("state", "uploaded"),
+                    digest = json.optionalStringOrNull("digest"),
+                    createdAt = json.optionalStringOrNull("createdAt"),
                 )
         }
     }
